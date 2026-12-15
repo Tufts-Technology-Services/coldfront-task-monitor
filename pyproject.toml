@@ -22,6 +22,8 @@ dependencies = [
     "coldfront>=1.1.9,<2",
     "coldfront-utils @ git+https://github.com/Tufts-Technology-Services/coldfront-utils.git@v0.8.1",
     # ColdFront brings these too; they're listed because this package imports them itself
+    "django-htmx",
+    "django-picklefield",
     "django-q2",
     "redis",
 ]

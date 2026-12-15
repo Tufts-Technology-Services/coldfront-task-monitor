@@ -278,6 +278,8 @@ source = { editable = "." }
 dependencies = [
     { name = "coldfront" },
     { name = "coldfront-utils" },
+    { name = "django-htmx" },
+    { name = "django-picklefield" },
     { name = "django-q2" },
     { name = "redis", version = "8.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "redis", version = "8.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -297,6 +299,8 @@ dev = [
 requires-dist = [
     { name = "coldfront", specifier = ">=1.1.9,<2" },
     { name = "coldfront-utils", git = "https://github.com/Tufts-Technology-Services/coldfront-utils.git?rev=v0.8.1" },
+    { name = "django-htmx" },
+    { name = "django-picklefield" },
     { name = "django-q2" },
     { name = "redis" },
 ]
