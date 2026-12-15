@@ -1,0 +1,72 @@
+[project]
+name = "coldfront-task-monitor"
+version = "0.1.0"
+description = "Plugin for ColdFront that shows administrators the background tasks behind their actions."
+authors = [
+	{ name = "Chris Barnett" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+keywords = ["high-performance-computing", "resource-allocation", "django-q"]
+classifiers = [
+    'Programming Language :: Python :: 3',
+    'Framework :: Django :: 5.2',
+    'Topic :: Scientific/Engineering',
+    'Topic :: System :: Systems Administration',
+    'Topic :: Internet :: WWW/HTTP :: WSGI :: Application',
+]
+dependencies = [
+    # 1.1.9 made django_htmx a ColdFront dependency, with its middleware installed
+    "coldfront>=1.1.9,<2",
+    "coldfront-utils @ git+https://github.com/Tufts-Technology-Services/coldfront-utils.git@v0.8.1",
+    # ColdFront brings these too; they're listed because this package imports them itself
+    "django-q2",
+    "redis",
+]
+
+[dependency-groups]
+dev = [
+    # Not on 3.10: pre-commit needs filelock, whose fixed releases need 3.11+
+    "pre-commit; python_version >= '3.11'",
+    "pytest",
+    "pytest-django",
+    "ruff",
+    # coldfront.core.test_helpers.factories needs them, but coldfront does not depend on them
+    "factory-boy",
+    "faker",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["task_monitor"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "task_monitor.tests.settings"
+testpaths = ["task_monitor/tests"]
+python_files = ["test_*.py"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+target-version = "py310"  # the oldest Python in requires-python
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "S308", "S113"]
+
+[tool.ruff.lint.isort]
+# coldfront's imports get a section of their own, between third-party and this package's
+sections = { "coldfront-main" = ["coldfront"] }
+section-order = ["future", "standard-library", "third-party", "coldfront-main", "first-party", "local-folder"]
+
+[tool.ruff.format]
+indent-style = "space"
+docstring-code-format = true
