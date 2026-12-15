@@ -9,3 +9,7 @@ class TaskMonitorConfig(AppConfig):
     name = "task_monitor"
     verbose_name = "Task monitor"
     default_auto_field = "django.db.models.BigAutoField"
+
+    def ready(self):
+        # importing registers the system checks
+        from . import checks  # noqa: F401
