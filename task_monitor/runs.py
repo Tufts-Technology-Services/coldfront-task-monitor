@@ -328,7 +328,7 @@ def _parent_elsewhere(groups, tasks):
     return elsewhere
 
 
-def _build_runs(tasks, markers=(), waiting=()) -> list[Run]:
+def _build_runs(tasks, markers=(), waiting=()) -> list[Run]:  # noqa: C901 - its nested add_node_rows is counted in
     """Runs from tasks, in-flight markers and waiting retries, in memory.
 
     Every one is a node beneath the node its group names: a task still queued or running has no row

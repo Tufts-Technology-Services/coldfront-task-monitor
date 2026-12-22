@@ -567,7 +567,7 @@ class TestQOptions:
         assert [record.levelno for record in caplog.records] == [logging.DEBUG]
 
 
-def _nested_in_task_tables(content, element_id):
+def _nested_in_task_tables(content, element_id):  # noqa: C901 - its nested HTMLParser class is counted in
     """Is the element with this id a descendant of #task-tables in the rendered page?
 
     Counts div depth from the opening of #task-tables, which is enough here: the region is
